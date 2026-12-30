@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Testigo aritm\'etico $(13, 17, 181)$ de la Secci\'on 8.104 y activaci\'on del filtro $3 \mid h$ (\texttt{ejemplo})}\\[0.5em]
+{\large Teorema \#1377 del \'Indice Maestro de MILO (\texttt{MILO.SC10Mod9.ejemplo})}\\[0.8em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad --- \quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 30 de diciembre de 2026}
+\end{center}
+
+\begin{abstract}
+En la investigaci\'on sobre cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos, distintos y primitivos con las ocho sumas m\'agicas iguales, la Secci\'on 8.104 del Nivel 3 ($N_3$) demuestra un filtro universal m\'odulo $9$ ($3 \mid h$) para la ecuaci\'on exponencial $x^2 + r^{4c} = p^h q^{2b}$ de la configuraci\'on \texttt{\#10 SC} bajo $p \equiv 4, 7 \pmod 9$ y $q, r \equiv \pm 1 \pmod 9$. El Teorema \#1377 del \'Indice Maestro de MILO (\texttt{MILO.SC10Mod9.ejemplo}) certifica en Lean 4.36.0 + Mathlib el testigo aritm\'etico no vac\'io $(p, q, r) = (13, 17, 181)$: $70^2 \bmod 181 = 13$, $(13 : \Z/9\Z) = 4$, $(17 : \Z/9\Z) = -1$ y $(181 : \Z/9\Z) = 1$. Cuatro motores estructurales certifican la divisi\'on euclidiana $70^2 = 27 \cdot 181 + 13$ con los tres primos $\equiv 1 \pmod 4$, las tres leyes m\'odulo $9$ sobre $(13, 17, 181)$, la instanciaci\'on directa del filtro $3 \mid h$ sobre $x^2 + 181^{4c} = 13^h \cdot 17^{2b}$, y el refuerzo $h \equiv 3 \pmod 6$ cuando $h = k + 2e$ es impar.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico de cuadrados, Nivel 3 ($N_3$), configuraci\'on \texttt{\#10 SC}, testigo $(13, 17, 181)$, m\'odulo $9$, filtro $3 \mid h$, Lean 4.36.0, Mathlib.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema abierto del cuadrado m\'agico $3\times 3$ de cuadrados perfectos pide determinar si existen nueve enteros estrictamente positivos y distintos cuyos cuadrados ($+z^2 > 0$, $z \in \Z_{>0}$), dispuestos en una matriz $3\times 3$ primitiva, igualen las ocho sumas m\'agicas. La literatura de referencia —Bremner~\cite{Bremner1999}, Cain~\cite{Cain2019}, Rome--Yamagishi~\cite{RomeYamagishi2023} y Auel--Singer~\cite{AuelSinger2024}— muestra c\'omo la combinaci\'on de reciprocidad cuadr\'atica y congruencias m\'odulo potencias de primos peque\~nos acota severamente las ramas abiertas.
+
+En el sistema MILO, los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) est\'an cerrados formalmente. En el Nivel 3 ($N_3$), la Secci\'on 8.104 (\path{FORMAL_N3/SC10Mod9_8_104.lean}) cierra dos tercios de los exponentes $h$ de \texttt{\#10 SC} mediante los Teoremas \#1372 (\texttt{cuadrados}), \#1373 (\texttt{cubos}), \#1374 (\texttt{residuos}), \#1375 (\texttt{filtro}) y \#1376 (\texttt{clase\_impar}). El Teorema \#1377 (\texttt{ejemplo}) culmina el archivo certificando que las hip\'otesis de la Secci\'on 8.104 son no vac\'ias y se realizan expl\'icitamente sobre la terna de primos pitag\'oricos $(p, q, r) = (13, 17, 181)$.
+
+\medskip
+\noindent\textbf{Enunciado formal (Teorema \#1377 de MILO, \texttt{MILO.SC10Mod9.ejemplo}).}
+\emph{En el anillo $R = \Z/9\Z$, se cumplen simult\'aneamente las cuatro igualdades exactas:}
+\[
+70^2 \bmod 181 = 13 \;\land\; (13 : R) = 4 \;\land\; (17 : R) = -1 \;\land\; (181 : R) = 1.
+\]
+\emph{En consecuencia (Motores 3 y 4), para toda soluci\'on entera de $x^2 + 181^{4c} = 13^h \cdot 17^{2b}$ resulta $3 \mid h$, y si $h = k + 2e$ con $k$ impar, entonces $h \equiv 3 \pmod 6$.}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+Este resultado certifica incondicionalmente el testigo aritm\'etico $(13, 17, 181)$ y la instanciaci\'on del filtro $3 \mid h$ en la Secci\'on 8.104. No cierra por s\'i solo la configuraci\'on \texttt{\#10 SC} completa, el cierre global de $N_3$ ni el problema $9/9$ para $\omega(E) \ge 4$.
+
+\section{An\'alisis aritm\'etico del testigo $(p, q, r) = (13, 17, 181)$ y motores estructurales}
+
+La terna $(13, 17, 181)$ re\'une simult\'aneamente las cinco condiciones aritm\'eticas exigidas por \texttt{\#10 SC}:
+\begin{enumerate}
+\item \textbf{Primos pitag\'oricos (Motor 1):} $13 = 2^2 + 3^2$, $17 = 1^2 + 4^2$ y $181 = 9^2 + 10^2$ son tres primos distintos congruentes con $1 \pmod 4$.
+\item \textbf{Residuo cuadr\'atico m\'odulo $181$ (Motor 1):} $70^2 = 4{,}900 = 27 \cdot 181 + 13$, lo cual certifica $\left(\frac{13}{181}\right) = +1$ (y por reciprocidad cuadr\'atica $\left(\frac{181}{13}\right) = \left(\frac{12}{13}\right) = \left(\frac{-1}{13}\right) = +1$).
+\item \textbf{Clases exactas m\'odulo $9$ (Motor 2):} $13 = 9 + 4 \equiv 4$, $17 = 2 \cdot 9 - 1 \equiv -1$ y $181 = 20 \cdot 9 + 1 \equiv 1 \pmod 9$. Por tanto $17^2 \equiv 181^2 \equiv 1 \pmod 9$, mientras que $13$ genera el subgrupo c\'iclico $H_3 = \{1, 4, 7\}$ de orden exacto $3$ en $(\Z/9\Z)^\times$.
+\item \textbf{Instanciaci\'on completa del filtro (Motores 3 y 4):} proyectando $x^2 + 181^{4c} = 13^h \cdot 17^{2b}$ a $R = \Z/9\Z$ se obtiene $x^2 + 1 = 4^{h \bmod 3}$, que fuerza $h \bmod 3 = 0$ ($3 \mid h$) y, combinado con $h$ impar, $h \equiv 3 \pmod 6$.
+\end{enumerate}
+
+\begin{center}
+\tablacaption{Tabla 1: Auditor\'ia completa de la terna testigo $(p, q, r) = (13, 17, 181)$ en la Secci\'on 8.104.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrrl}
+\hline
+Primo & Descomp.\ $a^2+b^2$ & $\bmod 4$ & $\bmod 9$ & Orden $\bmod 9$ & Rol en $x^2 + 181^{4c} = 13^h \cdot 17^{2b}$ \\
+\hline
+$p = 13$  & $2^2 + 3^2$  & 1 &  4 & 3 & Genera $\{1, 4, 7\}$, fuerza $3 \mid h$ \\
+$q = 17$  & $1^2 + 4^2$  & 1 & $-1$ & 2 & $17^{2b} \equiv 1 \pmod 9$ para todo $b$ \\
+$r = 181$ & $9^2 + 10^2$ & 1 &  1 & 1 & $181^{4c} \equiv 1 \pmod 9$ y $70^2 \equiv 13$ \\
+\hline
+\end{tabular}}
+\end{center}
+
+\section{No vacuidad de la Secci\'on 8.104 y familia infinita de ternas an\'alogas}
+
+En verificaci\'on formal, demostrar un teorema universal con varias hip\'otesis de congruencia (como \texttt{filtro}, Teorema \#1375) requiere confirmar expl\'icitamente que las hip\'otesis son compatibles y no vac\'ias; el Teorema \#1377 cumple exactamente esa funci\'on de certificaci\'on de no vacuidad. M\'as all\'a de $(13, 17, 181)$, la condici\'on $p \equiv 13, 25 \pmod{36}$ junto con $q, r \equiv 1, 17 \pmod{36}$ y $\left(\frac{p}{r}\right) = +1$ describe una familia infinita de ternas de primos pitag\'oricos (por el teorema de Dirichlet y el teorema de densidad de Chebotarev) donde el mismo mecanismo m\'odulo $9$ cierra dos tercios de todos los exponentes $h \in \N$.
+
+\begin{center}
+\tablacaption{Tabla 2: Efecto del filtro $3 \mid h$ y $h \equiv 3 \pmod 6$ sobre los primeros exponentes impares en $(13, 17, 181)$.}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrl}
+\hline
+Exponente impar $h$ & $h \bmod 3$ & $13^h \bmod 9$ & Estado bajo el Motor 3 (\#1377) \\
+\hline
+1, 7, 13, 19, \dots & 1 & 4 & \textbf{Excluido} ($4 \notin \{1, 2, 5, 8\}$) \\
+5, 11, 17, 23, \dots & 2 & 7 & \textbf{Excluido} ($7 \notin \{1, 2, 5, 8\}$) \\
+3, 9, 15, 21, \dots & 0 & 1 & Sobrevive ($h \equiv 3 \pmod 6$, Motor 4) \\
+\hline
+\end{tabular}}
+\end{center}
+
+\section{An\'alisis de las dos ra\'ices cuadradas de $13 \pmod{181}$ y extensi\'on a primos cercanos}
+
+En el cuerpo finito $\mathbb{F}_{181}$, la ecuaci\'on $x^2 \equiv 13 \pmod{181}$ posee exactamente dos soluciones opuestas: $x = 70$ ($70^2 = 4{,}900 = 27 \cdot 181 + 13$) y $x = 181 - 70 = 111$ ($111^2 = 12{,}321 = 68 \cdot 181 + 13$). Ambas verifican simult\'aneamente la condici\'on cuadr\'atica de la configuraci\'on \texttt{\#10 SC}, lo que confirma que el testigo $(p, q, r) = (13, 17, 181)$ del Teorema \#1377 no es una coincidencia aislada sino el primer representante expl\'icito de una familia infinita.
+
+En efecto, para que una terna $(p, q, r)$ de primos pitag\'oricos ($\equiv 1 \pmod 4$) active simult\'aneamente el Teorema \#1372 (\texttt{cuadrados}), el Teorema \#1373 (\texttt{cubos}) y el Teorema \#1374 (\texttt{residuos}), basta imponer:
+\[
+p \equiv 13 \text{ o } 25 \pmod{36}, \qquad q, r \equiv 1 \text{ o } 17 \pmod{36}, \qquad \left(\frac{p}{r}\right) = +1.
+\]
+As\'i, $p = 13$ es el menor primo posible de la clase $\{13, 25\} \pmod{36}$, $q = 17$ es el menor primo posible de la clase $\{1, 17\} \pmod{36}$, y $r = 181$ es el menor primo de la clase $1 \pmod{36}$ con $\left(\frac{13}{r}\right) = +1$ (puesto que $r = 37$ y $r = 73$ tienen $\left(\frac{13}{37}\right) = -1$ y $\left(\frac{13}{73}\right) = -1$, y $r = 109$ tiene $\left(\frac{13}{109}\right) = -1$). Esto demuestra que $(13, 17, 181)$ es un testigo minimal natural dentro de la clase $r \equiv 1 \pmod{36}$.
+
+La Tabla~3 ilustra los primeros primos pitag\'oricos $r \equiv 1 \pmod{36}$ y su s\'imbolo de Legendre respecto de $p = 13$, poniendo en evidencia por qu\'e $r = 181$ es el primer candidato que activa simult\'aneamente las hip\'otesis cuadr\'atica y m\'odulo $9$ de la Secci\'on 8.104.
+
+\begin{center}
+\tablacaption{Tabla 3: Criba de minimalidad de $r \equiv 1 \pmod{36}$ frente a la condici\'on $\left(\frac{13}{r}\right) = +1$.}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrrl}
+\hline
+Primo $r \equiv 1\,(36)$ & $r \bmod 13$ & $\left(\frac{13}{r}\right)$ & Ra\'ices $\sqrt{13} \bmod r$ & $r \bmod 9$ & Estado en Secci\'on 8.104 \\
+\hline
+37  & 11 & $-1$ & Ninguna & 1 & Descartado (no residuo) \\
+73  &  8 & $-1$ & Ninguna & 1 & Descartado (no residuo) \\
+109 &  5 & $-1$ & Ninguna & 1 & Descartado (no residuo) \\
+\textbf{181} & \textbf{12} & \textbf{$+1$} & \textbf{70 y 111} & \textbf{1} & \textbf{Testigo minimal (\#1377)} \\
+\hline
+\end{tabular}}
+\end{center}
+
+Adem\'as, cuando el Motor 3 fuerza $3 \mid h$ en $x^2 + 181^{4c} = 13^h \cdot 17^{2b}$, la reducci\'on m\'odulo $9$ arroja $x^2 + 1 \equiv 1 \pmod 9$, de donde $x^2 \equiv 0 \pmod 9$ y necesariamente $3 \mid x$. Combinado con el Motor 4 ($h \equiv 3 \pmod 6$ en la rama impar), toda hipot\'etica soluci\'on se escribe $x = 3 x_1$, $h = 3 h_1$ ($h_1$ impar), conduciendo a la curva de Mordell $9 x_1^2 + 181^{4c} = (13^{h_1})^3 \cdot 17^{2b}$.
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+
+Los dos m\'odulos Lean~4 del paquete compilan en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}) usando \'unicamente el import m\'inimo \path{Mathlib.Data.ZMod.Basic}, logrando \texttt{EXIT\_CODE = 0}, cero \texttt{sorry}, cero \texttt{sorryAx}, sin \texttt{native\_decide} y solo axiomas est\'andar (Tabla~4). La auditor\'ia en SymPy confirm\'o $70^2 = 27 \cdot 181 + 13$ y todas las congruencias m\'odulo $4$ y m\'odulo $9$.
+
+\begin{center}
+\tablacaption{Tabla 4: Correspondencia formal y axiomas certificados (\texttt{\#print axioms}) en Lean 4.36.0.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{5.5cm}p{5.2cm}p{4.3cm}}
+\hline
+Declaraci\'on Lean 4 & Contenido matem\'atico & Axiomas \\
+\hline
+\path{teorema_1377_ejemplo} & Teorema \#1377: testigo $(13, 17, 181)$ & \texttt{[propext, Quot.sound]} \\
+\path{motor1_division_euclidiana_y_clases_mod4} & $70^2 = 27 \cdot 181 + 13$ y clases $\bmod 4$ & \texttt{[propext]} \\
+\path{motor2_leyes_mod9_sobre_testigo} & Leyes de orden $1, 2, 3$ en $\Z/9\Z$ & \texttt{[propext, Quot.sound]} \\
+\path{motor3_filtro_instanciado_13_17_181} & Filtro completo $3 \mid h$ instanciado & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\path{motor4_clase_mod6_impar} & Refuerzo $h \equiv 3 \pmod 6$ ($h$ impar) & \texttt{[propext, Quot.sound]} \\
+\path{teorema_maestro_1377} & Conjunci\'on maestra certificada & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\hline
+\end{tabular}}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{Cain2019} J.~Cain, \emph{Gaussian integers and magic squares of squares}, manuscrito t\'ecnico (2019).
+\bibitem{RomeYamagishi2023} N.~Rome y S.~Yamagishi, \emph{On the $3\times 3$ magic square of squares problem}, preprint (2023).
+\bibitem{AuelSinger2024} A.~Auel y S.~Singer, \emph{Arithmetic geometry of magic squares of squares}, preprint (2024).
+\bibitem{MILO8104} Proyecto MILO, \emph{Secci\'on 8.104 — Filtro m\'odulo $9$ en \texttt{\#10 SC}}, archivo \path{FORMAL_N3/SC10Mod9_8_104.lean}, l\'inea 34 (2026).
+\bibitem{Demo1377} G.~A.~Rojas Avil\'es, \emph{Demostraci\'on completa del Teorema \#1377 de MILO (\texttt{ejemplo})}, documento adjunto \path{Demostracion_Completa_Teorema_1377.pdf} (2026).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostraci\'on completa del Teorema \#1377 de MILO (\texttt{ejemplo})}\\[0.5em]
+{\large Testigo aritm\'etico $(13, 17, 181)$, congruencias m\'odulo $9$ y filtro $3 \mid h$ en \texttt{\#10 SC}}\\[0.8em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad --- \quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 30 de diciembre de 2026}
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento desarrolla la demostraci\'on paso a paso, autocontenida y verificada en Lean 4.36.0 + Mathlib del Teorema \#1377 del \'Indice Maestro de MILO (\texttt{MILO.SC10Mod9.ejemplo}), procedente de \path{FORMAL_N3/SC10Mod9_8_104.lean} (l\'inea 34), dentro de la investigaci\'on sobre cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \Z_{>0}$), distintos y primitivos con las ocho sumas m\'agicas iguales.
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#1377 y motores estructurales.}
+\begin{enumerate}
+\item \textbf{(Teorema \#1377, \texttt{ejemplo})} $70^2 \bmod 181 = 13$, $(13 : \Z/9\Z) = 4$, $(17 : \Z/9\Z) = -1$ y $(181 : \Z/9\Z) = 1$.
+\item \textbf{(Motor 1)} Divisi\'on euclidiana $70^2 = 4{,}900 = 27 \cdot 181 + 13$ y clases pitag\'oricas $13, 17, 181 \equiv 1 \pmod 4$.
+\item \textbf{(Motor 2)} Leyes exactas en $\Z/9\Z$: $17^2 = 1$, $181^2 = 1$, $13^3 = 1$, con $13^1 \neq 1$ y $13^2 \neq 1$.
+\item \textbf{(Motor 3)} Instanciaci\'on directa del filtro de la Secci\'on 8.104: $x^2 + 181^{4c} = 13^h \cdot 17^{2b} \implies 3 \mid h$.
+\item \textbf{(Motor 4)} Si $h = k + 2e$ con $k$ impar y $3 \mid h$, entonces $h \equiv 3 \pmod 6$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+La demostraci\'on certifica incondicionalmente el testigo $(13, 17, 181)$ y la activaci\'on completa del filtro $3 \mid h$ en la Secci\'on 8.104. No cierra por s\'i sola \texttt{\#10 SC}, el cierre global de $N_3$ ni el problema $9/9$ para $\omega(E) \ge 4$.
+
+\section{Paso 1: Verificaci\'on euclidiana de $70^2 \equiv 13 \pmod{181}$ y primalidad pitag\'orica (Motor 1)}
+
+Calculamos exactamente el cuadrado de $70$ y su divisi\'on euclidiana por $181$:
+\begin{align*}
+70^2 &= 4{,}900,\\
+27 \cdot 181 &= 27 \cdot (180 + 1) = 4{,}860 + 27 = 4{,}887,\\
+4{,}900 - 4{,}887 &= 13 \in [0, 181).
+\end{align*}
+Por unicidad del cociente y del resto, $70^2 \bmod 181 = 13$, lo cual demuestra que $13$ es residuo cuadr\'atico m\'odulo $181$ (las dos ra\'ices cuadradas de $13$ en $\mathbb{F}_{181}$ son $70$ y $181 - 70 = 111$). Adem\'as, los tres primos verifican $13 = 4 \cdot 3 + 1$, $17 = 4 \cdot 4 + 1$ y $181 = 4 \cdot 45 + 1$, todos congruentes con $1 \pmod 4$ (Motor 1).
+
+\section{Paso 2: Clases exactas y \'ordenes multiplicativos en $\mathbb{Z}/9\mathbb{Z}$ (Teorema \#1377 y Motor 2)}
+
+Reduciendo cada primo m\'odulo $9$:
+\begin{align*}
+13 &= 1 \cdot 9 + 4 \implies (13 : \Z/9\Z) = 4,\\
+17 &= 2 \cdot 9 - 1 \implies (17 : \Z/9\Z) = 8 = -1,\\
+181 &= 20 \cdot 9 + 1 \implies (181 : \Z/9\Z) = 1.
+\end{align*}
+Esto completa las cuatro igualdades del Teorema \#1377. Evaluando sus potencias en $\Z/9\Z$ (Motor 2):
+\begin{itemize}
+\item $(17 : \Z/9\Z)^2 = (-1)^2 = 1$ (orden $2$);
+\item $(181 : \Z/9\Z)^2 = 1^2 = 1$ (orden $1$);
+\item $(13 : \Z/9\Z)^1 = 4 \neq 1$, $(13 : \Z/9\Z)^2 = 16 \equiv 7 \neq 1$ y $(13 : \Z/9\Z)^3 = 64 \equiv 1$ (orden exacto $3$).
+\end{itemize}
+
+\begin{center}
+\tablacaption{Tabla 1: Potencias exactas de $(13, 17, 181)$ en $\Z/9\Z$ (Motor 2).}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrrrl}
+\hline
+Base & $\bmod 9$ & $n^1 \bmod 9$ & $n^2 \bmod 9$ & $n^3 \bmod 9$ & Orden & Comportamiento en la ecuaci\'on \\
+\hline
+$13$  &  4 & 4 & 7 & 1 & 3 & Recorre $H_3 = \{1, 4, 7\}$ \\
+$17$  & $-1$ & 8 & 1 & 8 & 2 & $17^{2b} = (17^2)^b \equiv 1$ \\
+$181$ &  1 & 1 & 1 & 1 & 1 & $181^{4c} = (181^2)^{2c} \equiv 1$ \\
+\hline
+\end{tabular}}
+\end{center}
+
+\section{Paso 3: Instanciaci\'on directa del filtro $3 \mid h$ sobre $x^2 + 181^{4c} = 13^h \cdot 17^{2b}$ (Motor 3)}
+
+Sea $(x, h, b, c) \in \Z \times \N^3$ cualquier soluci\'on de $x^2 + 181^{4c} = 13^h \cdot 17^{2b}$. Aplicando el homomorfismo de anillos $\mathrm{Int.castRingHom} : \Z \to \Z/9\Z$:
+\begin{enumerate}
+\item Como $4c = 2(2c)$ y $181^2 \equiv 1 \pmod 9$, se colapsa $181^{4c} = (181^2)^{2c} \equiv 1^{2c} = 1$.
+\item Como $17^2 \equiv 1 \pmod 9$, se colapsa $17^{2b} = (17^2)^b \equiv 1^b = 1$.
+\item Escribiendo $h = 3(h/3) + (h \bmod 3)$ y usando $13^3 \equiv 1 \pmod 9$, se reduce $13^h = (13^3)^{h/3} \cdot 13^{h \bmod 3} \equiv 4^{h \bmod 3}$.
+\item La ecuaci\'on queda convertida en $x^2 + 1 = 4^j$ en $\Z/9\Z$ con $j = h \bmod 3 \in \{0, 1, 2\}$.
+\item Pero la imagen de $u \mapsto u^2 + 1$ en $\Z/9\Z$ es $\{1, 2, 5, 8\}$, completamente disjunta de $\{4^1, 4^2\} = \{4, 7\}$. Luego necesariamente $j = h \bmod 3 = 0$, es decir $3 \mid h$ (Motor 3).
+\end{enumerate}
+
+\section{Paso 4: Refuerzo $h \equiv 3 \pmod 6$ en exponentes impares (Motor 4) y auditor\'ia SymPy}
+
+Cuando el exponente $h$ adopta la forma $h = k + 2e$ con $k$ impar (como sucede en la rama impar de \texttt{\#10 SC}), se tiene $h \equiv 1 \pmod 2$. Combinando $h \equiv 1 \pmod 2$ con $h \equiv 0 \pmod 3$ (Motor 3), el teorema chino del resto fija una \'unica clase m\'odulo $6$:
+\[
+h \equiv 3 \pmod 6 \qquad (\text{Motor 4}).
+\]
+As\'i, de todos los enteros positivos $h$, el filtro m\'odulo $9$ instanciado sobre $(13, 17, 181)$ descarta cinco de cada seis clases m\'odulo $6$ (en la rama impar, dos de cada tres exponentes impares: solo sobreviven $h = 3, 9, 15, 21, \dots$). Adem\'as, de $x^2 + 1 \equiv 1 \pmod 9$ resulta $x^2 \equiv 0 \pmod 9$, forzando simult\'aneamente $3 \mid x$. La Tabla~2 resume el balance de clases m\'odulo $6$.
+
+\begin{center}
+\tablacaption{Tabla 2: Criba completa de clases $h \bmod 6$ en la rama impar de $(13, 17, 181)$ (Motores 3 y 4).}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrl}
+\hline
+$h \bmod 6$ & Paridad & $h \bmod 3$ & $13^h \bmod 9$ & Estado en la Secci\'on 8.104 \\
+\hline
+0 & Par   & 0 & 1 & Fuera de la rama impar \\
+1 & Impar & 1 & 4 & \textbf{Cerrado por Motor 3} ($4 \notin \{1,2,5,8\}$) \\
+2 & Par   & 2 & 7 & Fuera de la rama impar y cerrado mod 9 \\
+\textbf{3} & \textbf{Impar} & \textbf{0} & \textbf{1} & \textbf{\'Unica clase impar sobreviviente (Motor 4)} \\
+4 & Par   & 1 & 4 & Fuera de la rama impar y cerrado mod 9 \\
+5 & Impar & 2 & 7 & \textbf{Cerrado por Motor 3} ($7 \notin \{1,2,5,8\}$) \\
+\hline
+\end{tabular}}
+\end{center}
+
+La auditor\'ia independiente en SymPy confirm\'o $70^2 = 27 \cdot 181 + 13$, las congruencias de $(13, 17, 181)$ m\'odulo $4$ y m\'odulo $9$, y la tabla de potencias en $\Z/9\Z$.
+
+\section{Paso 5: Minimalidad del testigo $r = 181$ en la clase $r \equiv 1 \pmod{36}$ y acoplamiento con $3 \mid x$}
+
+Resulta instructivo verificar por qu\'e la Secci\'on 8.104 elige precisamente $r = 181$ junto a $p = 13$ y $q = 17$. Los primos congruentes con $1 \pmod{36}$ son $37, 73, 109, 181, \dots$ Evaluando el s\'imbolo de Legendre $\left(\frac{13}{r}\right)$ por reciprocidad cuadr\'atica ($\left(\frac{13}{r}\right) = \left(\frac{r}{13}\right)$, pues $13 \equiv 1 \pmod 4$, y los residuos cuadr\'aticos m\'odulo $13$ son $\{1, 3, 4, 9, 10, 12\}$):
+\begin{itemize}
+\item $r = 37 \equiv 11 \pmod{13} \implies \left(\frac{13}{37}\right) = -1$;
+\item $r = 73 \equiv 8 \pmod{13} \implies \left(\frac{13}{73}\right) = -1$;
+\item $r = 109 \equiv 5 \pmod{13} \implies \left(\frac{13}{109}\right) = -1$;
+\item $r = 181 = 13 \cdot 13 + 12 \equiv 12 \equiv -1 \pmod{13} \implies \left(\frac{13}{181}\right) = +1$, realizado expl\'icitamente por $70^2 = 27 \cdot 181 + 13$ (y $111^2 = 68 \cdot 181 + 13$).
+\end{itemize}
+As\'i, $r = 181$ es el \emph{menor} primo $r \equiv 1 \pmod{36}$ para el cual $13$ es residuo cuadr\'atico m\'odulo $r$.
+
+Adem\'as, combinando el Motor 3 ($3 \mid h$) y el Motor 4 ($h \equiv 3 \pmod 6$ en la rama impar) con la consecuencia $x^2 \equiv 0 \pmod 9 \implies 3 \mid x$, toda hipot\'etica soluci\'on de $x^2 + 181^{4c} = 13^h \cdot 17^{2b}$ con $h$ impar debe escribirse como $x = 3 x_1$ y $h = 3 h_1$ ($h_1$ impar), reduciendo la ecuaci\'on a
+\[
+9 x_1^2 + 181^{4c} = (13^{h_1})^3 \cdot 17^{2b},
+\]
+lo cual enlaza directamente el testigo del Teorema \#1377 con la familia de curvas el\'ipticas de Mordell $Y^2 = X^3 - D$.
+
+La Tabla~3 sintetiza los primeros primos pitag\'oricos $r \equiv 1 \pmod{36}$ y su comportamiento frente al s\'imbolo de Legendre $\left(\frac{13}{r}\right)$, confirmando la minimalidad exacta de $r = 181$ dentro de esa progresi\'on aritm\'etica.
+
+\begin{center}
+\tablacaption{Tabla 3: Minimalidad de $r = 181$ entre los primos $r \equiv 1 \pmod{36}$ con $\left(\frac{13}{r}\right) = +1$.}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrrl}
+\hline
+Primo $r \equiv 1\,(36)$ & $r \bmod 13$ & $\left(\frac{13}{r}\right)$ & Ra\'ices $\sqrt{13} \bmod r$ & $r \bmod 9$ & Estado \\
+\hline
+37  & 11 & $-1$ & Ninguna & 1 & Excluido (no residuo) \\
+73  &  8 & $-1$ & Ninguna & 1 & Excluido (no residuo) \\
+109 &  5 & $-1$ & Ninguna & 1 & Excluido (no residuo) \\
+\textbf{181} & \textbf{12} & \textbf{$+1$} & \textbf{70 y 111} & \textbf{1} & \textbf{Testigo minimal (\#1377)} \\
+\hline
+\end{tabular}}
+\end{center}
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete formal consta del extracto puro y del m\'odulo verificado detallados en la Tabla~4, compilados en serie en Lean 4.36.0 + Mathlib usando \'unicamente \path{Mathlib.Data.ZMod.Basic} (\texttt{EXIT\_CODE = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide}).
+
+\begin{center}
+\tablacaption{Tabla 4: Correspondencia formal y axiomas certificados (\texttt{\#print axioms}) en Lean 4.36.0.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{5.5cm}p{5.2cm}p{4.3cm}}
+\hline
+Declaraci\'on Lean 4 & Rol en la demostraci\'on & Axiomas \\
+\hline
+\path{teorema_1377_ejemplo} & Pasos 1--2: Teorema \#1377 & \texttt{[propext, Quot.sound]} \\
+\path{motor1_division_euclidiana_y_clases_mod4} & Paso 1: $70^2 = 27 \cdot 181 + 13$ & \texttt{[propext]} \\
+\path{motor2_leyes_mod9_sobre_testigo} & Paso 2: \'ordenes $1, 2, 3$ en $\Z/9\Z$ & \texttt{[propext, Quot.sound]} \\
+\path{motor3_filtro_instanciado_13_17_181} & Paso 3: filtro completo $3 \mid h$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\path{motor4_clase_mod6_impar} & Paso 4: refuerzo $h \equiv 3 \pmod 6$ & \texttt{[propext, Quot.sound]} \\
+\path{teorema_maestro_1377} & Conjunci\'on maestra certificada & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\hline
+\end{tabular}}
+\end{center}
+
+\noindent\textbf{Cierre honesto.}
+Queda completamente demostrado y certificado en Lean 4.36.0 + Mathlib y SymPy el Teorema \#1377 (\texttt{MILO.SC10Mod9.ejemplo}) junto con sus cuatro motores estructurales: la divisi\'on euclidiana $70^2 = 27 \cdot 181 + 13$ y las clases pitag\'oricas m\'odulo $4$ (Motor 1), los \'ordenes exactos $1, 2, 3$ de $(181, 17, 13)$ en $\Z/9\Z$ (Motor 2), la instanciaci\'on completa del filtro $3 \mid h$ sobre $x^2 + 181^{4c} = 13^h \cdot 17^{2b}$ (Motor 3) y el refuerzo $h \equiv 3 \pmod 6$ en la rama impar (Motor 4).
+
+M\'as all\'a del testigo minimal $(13, 17, 181)$, la misma reducci\'on m\'odulo $9$ se aplica sin modificaci\'on a toda la familia infinita de ternas pitag\'oricas $(p, q, r)$ con $p \equiv 13, 25 \pmod{36}$, $q, r \equiv 1, 17 \pmod{36}$ y $\left(\frac{p}{r}\right) = +1$, eliminando incondicionalmente dos tercios de todos los exponentes impares $h$ (las clases $h \equiv 1, 5 \pmod 6$) y forzando simult\'aneamente $3 \mid x$ y $h \equiv 3 \pmod 6$ sobre la \'unica clase sobreviviente. Como se comprob\'o en el Paso~5, los tres primos anteriores de la progresi\'on $r \equiv 1 \pmod{36}$ ($r = 37, 73, 109$) cumplen $\left(\frac{13}{r}\right) = -1$, confirmando la posici\'on estrictamente minimal de $(13, 17, 181)$ como cabeza de esta familia infinita.
+
+En t\'erminos de arquitectura formal de MILO, este paquete cierra la certificaci\'on de no vacuidad de la Secci\'on 8.104 (\path{FORMAL_N3/SC10Mod9_8_104.lean}) usando \'unicamente el import focalizado \path{Mathlib.Data.ZMod.Basic}, con compilaci\'on en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}), \texttt{EXIT\_CODE = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide} y sin \texttt{Classical.choice} en el Teorema \#1377 ni en los Motores 1, 2 y 4.
+
+Conviene recordar el significado metodol\'ogico de esta certificaci\'on de no vacuidad dentro del conjunto de teoremas de la Secci\'on 8.104:
+\begin{enumerate}
+\item Los Teoremas \#1372 (\texttt{cuadrados}), \#1373 (\texttt{cubos}) y \#1374 (\texttt{residuos}) establecen la clasificaci\'on algebraica abstracta en $\Z/9\Z$.
+\item El Teorema \#1375 (\texttt{filtro}) y el Teorema \#1376 (\texttt{clase\_impar}) deducen $3 \mid h$ y $h \equiv 3 \pmod 6$ bajo las hip\'otesis $p \equiv 4, 7 \pmod 9$ y $q, r \equiv \pm 1 \pmod 9$.
+\item El Teorema \#1377 (\texttt{ejemplo}) demuestra constructivamente que dichas hip\'otesis no son vac\'ias ni contradictorias con las exigencias pitag\'oricas ($p, q, r \equiv 1 \pmod 4$) y cuadr\'aticas ($\left(\frac{p}{r}\right) = +1$) de la configuraci\'on \texttt{\#10 SC}, al exhibir el testigo minimal $(p, q, r) = (13, 17, 181)$ con $70^2 \equiv 13 \pmod{181}$.
+\end{enumerate}
+
+El cierre de \texttt{\#10 SC} completo, el cierre global de $N_3$ y la resoluci\'on del problema $9/9$ estrictamente positivo para $\omega(E) \ge 4$ permanecen abiertos fuera de este teorema individual.
+
+\end{document}

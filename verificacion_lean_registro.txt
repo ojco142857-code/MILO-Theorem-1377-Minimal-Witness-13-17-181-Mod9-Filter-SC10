@@ -1,0 +1,16 @@
+=== REGISTRO DE COMPILACION LEAN 4.36.0 + MATHLIB ===
+Paquete: 182_Teorema_1377_Ejemplo_Mod9_SC10
+Fecha: 2026-12-30 (America/Bogota)
+Toolchain: leanprover/lean4:v4.36.0
+Modo: serie (LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS: 0)
+
+Salida exacta de compilacion:
+=== 182_Teorema_1377_Ejemplo_Mod9_SC10 ===
+Teorema1377EjemploMod9_EXIT_1=0
+'Teorema1377EjemploMod9Verificado.teorema_1377_ejemplo' depends on axioms: [propext, Quot.sound]
+'Teorema1377EjemploMod9Verificado.motor1_division_euclidiana_y_clases_mod4' depends on axioms: [propext]
+'Teorema1377EjemploMod9Verificado.motor2_leyes_mod9_sobre_testigo' depends on axioms: [propext, Quot.sound]
+'Teorema1377EjemploMod9Verificado.motor3_filtro_instanciado_13_17_181' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Teorema1377EjemploMod9Verificado.motor4_clase_mod6_impar' depends on axioms: [propext, Quot.sound]
+'Teorema1377EjemploMod9Verificado.teorema_maestro_1377' depends on axioms: [propext, Classical.choice, Quot.sound]
+Teorema1377EjemploMod9_EXIT_2=0
